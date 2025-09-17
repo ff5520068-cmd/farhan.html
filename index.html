@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - Metode Pembayaran Mudah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-top: 30px;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .payment-content {
+            padding: 30px;
+        }
+        
+        .payment-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .payment-method {
+            width: 100px;
+            height: 80px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #e9ecef;
+        }
+        
+        .payment-method.active {
+            border-color: #25D366;
+            background: #e8f5e9;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: #25D366;
+        }
+        
+        .payment-method i {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .dana-icon {
+            color: #00a3ff;
+        }
+        
+        .gopay-icon {
+            color: #00a6e0;
+        }
+        
+        .ovo-icon {
+            color: #4c2a8c;
+        }
+        
+        .qris-icon {
+            color: #ff6b00;
+        }
+        
+        .payment-method span {
+            font-size: 12px;
+            color: #495057;
+        }
+        
+        .payment-details {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .payment-details.active {
+            display: block;
+        }
+        
+        .payment-info {
+            margin-bottom: 15px;
+        }
+        
+        .payment-info h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .account-number {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .account-number span {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .copy-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #128C7E;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            color: #495057;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .whatsapp-channel {
+            background: linear-gradient(90deg, #25D366 0%, #128C7E 100%);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .whatsapp-channel h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            background: white;
+            color: #25D366;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .confirmation {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #495057;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+        
+        .qris-image {
+            text-align: center;
+            margin: 15px 0;
+        }
+        
+        .qris-image img {
+            max-width: 200px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .qris-note {
+            text-align: center;
+            font-style: italic;
+            color: #6c757d;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .payment-content {
+                padding: 20px;
+            }
+            
+            .payment-method {
+                width: 85px;
+                height: 70px;
+            }
+            
+            .payment-method i {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">PAYMENT GATEWAY</div>
+            <div class="tagline">Metode Pembayaran Mudah dan Aman</div>
+        </header>
+        
+        <div class="payment-content">
+            <h2 class="payment-title">Pilih Metode Pembayaran</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-method active" data-method="dana">
+                    <i class="fas fa-wallet dana-icon"></i>
+                    <span>DANA</span>
+                </div>
+                <div class="payment-method" data-method="gopay">
+                    <i class="fab fa-google-wallet gopay-icon"></i>
+                    <span>GOPAY</span>
+                </div>
+                <div class="payment-method" data-method="ovo">
+                    <i class="fas fa-mobile-alt ovo-icon"></i>
+                    <span>OVO</span>
+                </div>
+                <div class="payment-method" data-method="qris">
+                    <i class="fas fa-qrcode qris-icon"></i>
+                    <span>QRIS</span>
+                </div>
+            </div>
+            
+            <!-- DANA Payment Details -->
+            <div class="payment-details active" id="dana-details">
+                <div class="payment-info">
+                    <h3>Nomor DANA</h3>
+                    <div class="account-number">
+                        <span>085659565841</span>
+                        <button class="copy-btn" onclick="copyToClipboard('085659565841')">Salin</button>
+                    </div>
+                  </button>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Cara Pembayaran:</h3>
+                    <ol>
+                        <li>Salin nomor DANA di atas</li>
+                        <li>Buka aplikasi DANA di ponsel Anda</li>
+                        <li>Lakukan transfer ke nomor tersebut</li>
+                        <li>Simpan bukti transfer</li>
+                        <li>Konfirmasi pembayaran melalui WhatsApp</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- GOPAY Payment Details -->
+            <div class="payment-details" id="gopay-details">
+                <div class="payment-info">
+                    <h3>Nomor GOPAY</h3>
+                    <div class="account-number">
+                        <span>BELUM TERSEDIA</span>
+                        <button class="copy-btn" onclick="copyToClipboard('8820015')">Salin</button>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Cara Pembayaran:</h3>
+                    <ol>
+                        <li>Salin nomor GOPAY di atas</li>
+                        <li>Buka aplikasi GOPAY di ponsel Anda</li>
+                        <li>Lakukan transfer ke nomor tersebut</li>
+                        <li>Simpan bukti transfer</li>
+                        <li>Konfirmasi pembayaran melalui WhatsApp</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- OVO Payment Details -->
+            <div class="payment-details" id="ovo-details">
+                <div class="payment-info">
+                    <h3>Nomor OVO</h3>
+                    <div class="account-number">
+                        <span>B3LUM ADA </span>
+                        <button class="copy-btn" onclick="copyToClipboard('GOPAY BELUM TERSEDIA')">Salin</button>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Cara Pembayaran:</h3>
+                    <ol>
+                        <li>Salin nomor OVO di atas</li>
+                        <li>Buka aplikasi OVO di ponsel Anda</li>
+                        <li>Lakukan transfer ke nomor tersebut</li>
+                        <li>Simpan bukti transfer</li>
+                        <li>Konfirmasi pembayaran melalui WhatsApp</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- QRIS Payment Details -->
+            <div class="payment-details" id="qris-details">
+                <div class="payment-info">
+                    <h3>QRIS Payment</h3>
+                    <div class="qris-image">
+                        <img src="QR DI SINI" alt="QR Code">
+                    </div>
+                    <div class="qris-note">
+                        <p>Scan QR code di atas menggunakan aplikasi bank atau e-wallet Anda</p>
+                    </div>
+                </div>
+                
+                <div class="instructions">
+                    <h3>Cara Pembayaran:</h3>
+                    <ol>
+                        <li>Buka aplikasi bank atau e-wallet yang mendukung QRIS</li>
+                        <li>Pilih fitur scan QR code</li>
+                        <li>Arahkan kamera ke QR code di atas</li>
+                        <li>Masukkan nominal pembayaran</li>
+                        <li>Konfirmasi pembayaran dan simpan buktinya</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="whatsapp-channel">
+                <h3>Bergabung dengan Channel WhatsApp Kami</h3>
+                <p>Dapatkan info terbaru dan promo menarik</p>
+                <a href="https://whatsapp.com/channel/0029Vb69dSg23n3hkS3riL1y" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Join Channel
+                </a>
+            </div>
+            
+            <div class="confirmation">
+                <p>Setelah melakukan pembayaran, harap konfirmasi dengan mengirimkan bukti transfer melalui WhatsApp ke nomor yang tertera.</p>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Payment Gateway. Semua hak dilindungi.</p>
+    </footer>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Berhasil disalin: ' + text);
+            }, function() {
+                alert('Gagal menyalin, silakan salin secara manual.');
+            });
+        }
+        
+        // Method selection functionality
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                // Remove active class from all methods
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.classList.remove('active');
+                });
+                
+                // Add active class to clicked method
+                this.classList.add('active');
+                
+                // Hide all payment details
+                document.querySelectorAll('.payment-details').forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                
+                // Show the selected payment details
+                const methodId = this.getAttribute('data-method');
+                document.getElementById(`${methodId}-details`).classList.add('active');
+            });
+        });
+    </script>
+</body>
+  </html>
